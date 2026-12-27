@@ -1,0 +1,20 @@
+{
+  "actorSpecification": 1,
+  "name": "ca-sanctions-screening",
+  "title": "Canadian Sanctions & Terrorist Entities Screening",
+  "description": "Screen people, companies, organizations, and vessels against Global Affairs Canada's consolidated SEMA/JVCFOA sanctions list and Public Safety Canada's listed terrorist entities.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "generatedBy": "Cursor with Grok 4.7"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "defaultMemoryMbytes": 512
+}
