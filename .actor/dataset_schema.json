@@ -1,0 +1,55 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "index": { "type": "integer", "description": "Operation number within the run (0-based)." },
+      "ok": { "type": "boolean" },
+      "mode": { "type": "string" },
+      "tool": { "type": "string" },
+      "query": { "type": ["string", "null"] },
+      "status": { "type": ["string", "null"] },
+      "match_count": { "type": ["integer", "null"] },
+      "match_score": { "type": ["number", "null"] },
+      "matched_name": { "type": ["string", "null"] },
+      "list_source": { "type": ["string", "null"] },
+      "entry_id": { "type": ["string", "null"] },
+      "primary_name": { "type": ["string", "null"] },
+      "entity_type": { "type": ["string", "null"] },
+      "regime": { "type": ["string", "null"] },
+      "screened": { "type": ["integer", "null"] },
+      "clear": { "type": ["integer", "null"] },
+      "potential_match": { "type": ["integer", "null"] },
+      "exact_match": { "type": ["integer", "null"] },
+      "total_entries": { "type": ["integer", "null"] },
+      "built_at": { "type": ["string", "null"] },
+      "result": { "type": "object", "description": "Full structured result." },
+      "error": { "type": "object" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["index", "ok", "mode", "query", "status", "match_count", "match_score", "matched_name", "list_source", "entry_id", "primary_name", "total_entries"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "index": { "label": "#", "format": "number" },
+          "ok": { "label": "OK", "format": "boolean" },
+          "mode": { "label": "Mode", "format": "text" },
+          "query": { "label": "Query", "format": "text" },
+          "status": { "label": "Status", "format": "text" },
+          "match_count": { "label": "Matches", "format": "number" },
+          "match_score": { "label": "Score", "format": "number" },
+          "matched_name": { "label": "Matched name", "format": "text" },
+          "list_source": { "label": "Source", "format": "text" },
+          "entry_id": { "label": "Entry ID", "format": "text" },
+          "primary_name": { "label": "Primary name", "format": "text" },
+          "total_entries": { "label": "Entries", "format": "number" }
+        }
+      }
+    }
+  }
+}

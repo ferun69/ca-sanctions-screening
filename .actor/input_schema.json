@@ -1,0 +1,69 @@
+{
+  "title": "Canadian Sanctions & Terrorist Entities Screening input",
+  "description": "Choose a mode and fill in the fields for that mode. Use batch to run several operations in one run.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "description": "screen = screen one name; batch_screen_entities = screen 1-100 names; lookup = fetch a full record by entry_id; regimes = list regimes; stats = dataset statistics.",
+      "type": "string",
+      "enum": ["screen", "batch_screen_entities", "lookup", "regimes", "stats"],
+      "default": "screen",
+      "editor": "select"
+    },
+    "name": {
+      "title": "Name to screen",
+      "description": "Person, company, organization, or vessel name.",
+      "type": "string",
+      "editor": "textfield",
+      "prefill": "Vladimir Putin"
+    },
+    "names": {
+      "title": "Names to batch screen",
+      "description": "batch_screen_entities: 1-100 names as a JSON array.",
+      "type": "array",
+      "editor": "json"
+    },
+    "entryId": {
+      "title": "Entry ID",
+      "description": "lookup: entry_id returned by a screening hit.",
+      "type": "string",
+      "editor": "textfield"
+    },
+    "threshold": {
+      "title": "Match threshold",
+      "description": "Minimum match score from 0 to 1. Default 0.78.",
+      "type": "number",
+      "default": 0.78,
+      "editor": "number"
+    },
+    "entityType": {
+      "title": "Entity type",
+      "description": "Restrict screening to individual, entity, vessel, or all.",
+      "type": "string",
+      "enum": ["all", "individual", "entity", "vessel"],
+      "default": "all",
+      "editor": "select"
+    },
+    "country": {
+      "title": "Country / regime filter",
+      "description": "Optional country or regime, e.g. Russia, Iran, Belarus.",
+      "type": "string",
+      "editor": "textfield"
+    },
+    "limit": {
+      "title": "Max results",
+      "description": "Maximum ranked matches to return.",
+      "type": "integer",
+      "default": 10,
+      "editor": "number"
+    },
+    "batch": {
+      "title": "Batch operations",
+      "description": "Optional list of operations, each an object with the same fields as above.",
+      "type": "array",
+      "editor": "json"
+    }
+  }
+}
